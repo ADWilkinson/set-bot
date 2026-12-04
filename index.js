@@ -96,30 +96,8 @@ const runReports = async () => {
   });
 };
 
-const runGetMessage = async () => {
-  let message = '';
-  var files = fs.readdirSync('./report');
-  const reportArr = files.map((file) => {
-    return JSON.parse(fs.readFileSync('./report/' + file, 'utf8'));
-  });
-
-  const sortedArr = reportArr.sort((a, b) => parseFloat(b.priceChange) - parseFloat(a.priceChange));
-
-  message += '**Set Performance Leaderboard** 📈\n\n';
-  sortedArr.forEach((set, index) => {
-    // for aum | AUM: ${set.aum} -- Change (%): ${set.aumChange}\n
-    if (index == 0) {
-      message += `🥇 **${set.name}**\nPrice: ${set.price} | Change (%): ${set.priceChange}\n`;
-    } else if (index == 1) {
-      message += `🥈 **${set.name}**\nPrice: ${set.price} | Change (%): ${set.priceChange}\n`;
-    } else if (index == 2) {
-      message += `🥉 **${set.name}**\nPrice: ${set.price} | Change (%): ${set.priceChange}\n`;
-    } else {
-      message += `**${set.name}**\nPrice: ${set.price} | Change (%): ${set.priceChange}\n`;
-    }
-  });
-  return message;
-};
+const { leaderboardFromDirectory } = require('./leaderboard');
+const runGetMessage = async () => leaderboardFromDirectory('./report');
 
 const runPostMessageToDiscord = async (message, webhook) => {
   try {
